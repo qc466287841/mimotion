@@ -327,6 +327,12 @@ if __name__ == "__main__":
         print("未配置CONFIG或USER/PWD环境变量，无法执行。请在本地创建.env文件或配置环境变量。")
         exit(1)
 
+    # 允许通过环境变量覆盖步数区间，免去改动 CONFIG 密钥
+    for _key in ("MIN_STEP", "MAX_STEP"):
+        _val = str(os.environ.get(_key, "")).strip()
+        if _val.isdigit():
+            config[_key] = _val
+
     # region 初始化参数
     # 创建推送配置对象
     push_config = push_util.PushConfig(
